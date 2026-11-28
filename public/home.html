@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>とりぱのツール｜ポケスリ予想広場</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body class="home-page">
+
+    <header>
+        <h1>とりぱのツールβ版</h1>
+        <h2>ポケスリ予想広場</h2>
+        <p>みんなでわいわい予想しよう！</p>
+    </header>
+
+    <main>
+
+        <section id="user-registration" class="user-registration">
+    <h2>ユーザー登録</h2>
+
+    <p>ユーザー名を入力して登録してください。</p>
+
+    <input
+        type="text"
+        id="username"
+        placeholder="ユーザー名"
+        maxlength="20"
+    >
+
+    <button id="register-button" type="button">
+        新規登録
+    </button>
+</section>
+
+<section id="user-login" class="user-login">
+    <h2>登録済みユーザーのログイン</h2>
+
+    <p>引き継ぎコードを入力してください。</p>
+
+    <input
+        type="text"
+        id="transfer-code"
+        placeholder="引き継ぎコード"
+    >
+
+    <button id="login-button" type="button">
+        ログイン
+    </button>
+</section>
+
+        <section class="home-menu">
+            <h2>メニュー</h2>
+
+            <div class="menu-grid">
+
+<a href="index.html" class="menu-box" id="prediction-menu">
+    <h3>性能予想</h3>
+    <p>ポケモンの性能を予想</p>
+</a>
+
+                <a href="mypage.html" class="menu-box">
+                    <h3>マイページ</h3>
+                    <p>自分の情報を確認</p>
+                </a>
+
+
+                <a href="ranking.html" class="menu-box">
+    <h3>ランキング</h3>
+    <p>みんなの順位を確認</p>
+</a>
+
+<a href="about.html" class="menu-box">
+    <h3>サイトについて</h3>
+    <p>遊び方やサイトの説明</p>
+</a>
+
+            </div>
+        </section>
+    </main>
+
+
+    <script src="home.js"></script>
+</body>
+</html>

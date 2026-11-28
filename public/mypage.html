@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイページ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="mypage-container">
+
+    <h1>マイページ</h1>
+<div class="mypage-navigation">
+    <a href="index.html">予想画面</a>
+    <a href="home.html">ホーム</a>
+</div>
+    <section id="mypage">
+        <h2>ユーザー情報</h2>
+        <p>ユーザー名：<span id="mypage-username"></span></p>
+        <p>ユーザーID：<span id="mypage-userid"></span></p>
+        <p>ポイント：<span id="mypage-points"></span></p>
+        <p class="transfer-code-text">
+    引き継ぎコード：
+    <span id="mypage-transfercode"></span>
+</p>
+        <button id="copy-transfer-code" type="button">引き継ぎコードをコピー</button>
+        <button id="user-logout-button" type="button">ログアウト</button>
+    </section>
+<section id="mypage-predictions">
+    <h2>自分の予想履歴</h2>
+    <p id="mypage-prediction-count"></p>
+    <div id="mypage-prediction-list"></div>
+</section>
+
+    <script src="mypage.js"></script>
+</div>
+</body>
+</html>

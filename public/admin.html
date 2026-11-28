@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者ページ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>管理者ページ</h1>
+        <p>予想イベント管理</p>
+    </header>
+
+
+<main>
+    <a href="index.html">予想ページに戻る</a>
+
+    <section id="admin-login">
+        <h2>管理者ログイン</h2>
+
+        <label for="admin-password">管理者パスワード</label>
+        <input type="password" id="admin-password">
+
+        <button type="button" id="admin-login-button">
+            ログイン
+        </button>
+
+        <p id="login-message"></p>
+    </section>
+
+
+        <section class="admin-panel" id="admin-controls" style="display: none;">
+            <button type="button" id="admin-logout-button">
+    ログアウト
+</button>
+            <h2>予想イベント管理</h2>
+            <p>開催する予想イベントの内容を設定します。</p>
+
+
+
+<hr>
+
+<h3>新しい予想イベントを作成</h3>
+
+<label for="create-event-title">イベント名</label>
+<input type="text" id="create-event-title" placeholder="例：新ポケモン性能予想">
+
+<label for="create-event-pokemon">予想対象ポケモン</label>
+<input type="text" id="create-event-pokemon" placeholder="ポケモン名">
+
+<label for="create-event-deadline">予想受付終了日時</label>
+<input type="datetime-local" id="create-event-deadline">
+
+<button type="button" id="create-event-button">
+    新しいイベントを登録
+</button>
+
+<p id="create-event-message"></p>
+
+
+<h3>登録済みイベント一覧</h3>
+
+<div id="admin-event-list">
+    イベントを読み込んでいます...
+</div>
+
+<h3>登録済みユーザー一覧</h3>
+
+<p>登録されている全ユーザーの情報を確認できます。</p>
+
+<div id="admin-user-list">
+    ユーザー情報を読み込んでいます...
+</div>
+
+<hr>
+
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ポケスリ性能予想</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>ポケスリ性能予想</h1>
+        <p>新ポケモンの性能をみんなで予想しよう！</p>
+    </header>
+
+    <main>
+       
+<h2>開催中の予想イベント</h2>
+
+<div id="event-selection-list">
+    イベントを読み込んでいます...
+</div>
+
+<hr>
+
+<h2 id="target-pokemon"></h2>
+<h3 id="event-title">イベントを選択してください</h3>
+<p id="deadline-display"></p>
+
+        <!-- 管理者用設定 -->
+
+
+
+        <section class="prediction-card">
+
+            <h2>新ポケモン性能予想</h2>
+
+            <p class="status">予想受付中</p>
+
+
+            <form id="prediction-form" class="event-disabled">
+
+                <h3>基本性能</h3>
+
+                <label for="specialty">得意</label>
+                <select id="specialty" required>
+                    <option value="">選択してください</option>
+                    <option>きのみ</option>
+                    <option>食材</option>
+                    <option>スキル</option>
+                </select>
+
+                <h3>性能予想</h3>
+
+                <label for="skill">メインスキル</label>
+                <select id="skill" required>
+                    <option value="">選択してください</option>
+                    <option>エナジーチャージS</option>
+                    <option>エナジーチャージM</option>
+                    <option>げんきオールS</option>
+                    <option>げんきエールS</option>
+                    <option>げんきチャージS</option>
+                    <option>食材ゲットS</option>
+                    <option>食材セレクトS</option>
+                    <option>料理パワーアップS</option>
+                    <option>料理チャンスS</option>
+                    <option>ゆめのかけらゲットS</option>
+                    <option>おてつだいサポートS</option>
+                    <option>おてつだいブースト</option>
+                    <option>きのみバースト</option>
+                    <option>ゆびをふる</option>
+                    <option>スキルコピー</option>
+                    <option>その他・新スキル</option>
+                </select>
+
+
+                <label for="help-time">おてつだい時間（秒）</label>
+                <input type="number" id="help-time" min="50" step="50" value="2000" required placeholder="例：3000">
+
+
+                <label for="capacity">最大所持数</label>
+                <input type="number" id="capacity" required placeholder="例：15">
+
+                <h3>食材構成</h3>
+
+                
+<label for="ingredient1">Lv.1食材</label>
+
+
+<div id="ingredient1-buttons" class="ingredient-buttons"></div>
+<input type="hidden" id="ingredient1" required>
+
+
+
+                <label>Lv.30食材</label>
+<div id="ingredient2-buttons" class="ingredient-buttons"></div>
+<input type="hidden" id="ingredient2" required>
+
+                
+<label>Lv.60食材</label>
+<div id="ingredient3-buttons" class="ingredient-buttons"></div>
+<input type="hidden" id="ingredient3" required>
+
+
+                <button type="submit" id="submit-prediction">予想を投稿する</button>
+
+            </form>
+
+
+            <div id="x-share-area" style="display: none;">
+                <button type="button" id="x-share-button">
+                    Xで予想を共有する
+                </button>
+            </div>
+
+            <p id="prediction-count">投稿数：0件</p>
+            <div id="prediction-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ポケスリ性能予想サイト</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+<div class="home-navigation">
+    <a href="home.html">ホーム</a>
+     <a href="mypage.html">マイページ</a>
+</div>
+
+</html>
