@@ -3,9 +3,11 @@ const Database = require("better-sqlite3");
 const path = require("path");
 
 // データベースファイルを作成
-const db = new Database(
-    path.join(__dirname, "trypa.db")
-);
+const dbPath = process.env.RAILWAY_VOLUME_MOUNT_PATH
+    ? path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH, "trypa.db")
+    : path.join(__dirname, "trypa.db");
+
+const db = new Database(dbPath);
 
 // ユーザー情報を保存するテーブル
 db.exec(`
