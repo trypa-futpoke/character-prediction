@@ -169,10 +169,6 @@ status.textContent = "状態：" + event.status;
 
 // 正解データ登録欄
 const answerArea = document.createElement("div");
-// 受付中のイベントでは正解データ設定を非表示にする
-if (event.status === "open") {
-    answerArea.style.display = "none";
-}
 answerArea.style.marginTop = "15px";
 answerArea.style.padding = "10px";
 answerArea.style.backgroundColor = "#f5f5f5";
@@ -180,7 +176,7 @@ answerArea.style.backgroundColor = "#f5f5f5";
 // 登録済み正解データを取得
 let savedAnswer = null;
 
-if (event.status !== "open") {
+{
     try {
         const response = await fetch(
             `/api/admin/events/${event.id}/answer`
@@ -201,10 +197,7 @@ const answerToggleButton = document.createElement("button");
 answerToggleButton.textContent = savedAnswer
     ? "登録済み／変更"
     : "正解データを設定";
-answerToggleButton.style.display =
-    event.status === "open" ? "none" : "block";
-answerToggleButton.style.display =
-    event.status === "open" ? "none" : "block";
+answerToggleButton.style.display = "block";
 
 answerArea.style.display = "none";
 
@@ -414,7 +407,9 @@ saveAnswerButton.addEventListener("click", async function() {
         return;
     }
 
-    const confirmMessage = event.status === "scored"
+    const confirmMessage = event.status === "open"
+    ? "正解データを保存します。\n受付終了前のため、採点は行いません。\nよろしいですか？"
+    : event.status === "scored"
         ? "この内容で正解データを変更し、再採点しますか？\n既存の得点との差額がポイントに反映されます。"
         : "この内容で正解データを登録し、採点しますか？";
 
@@ -442,9 +437,13 @@ saveAnswerButton.addEventListener("click", async function() {
         }
 
         alert(
-            data.message +
-            "\n採点人数：" + data.scoredCount
-        );
+    data.message +
+    (
+        data.scoredCount === null
+            ? ""
+            : "\n採点人数：" + data.scoredCount
+    )
+);
 
         await loadAdminEvents();
 

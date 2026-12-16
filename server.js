@@ -40,7 +40,7 @@ app.post("/api/users/register", (req, res) => {
     const id = "user_" + crypto.randomUUID();
 
     const transferCode = crypto
-        .randomBytes(16)
+        .randomBytes(6)
         .toString("hex")
         .toUpperCase();
 
@@ -693,14 +693,11 @@ app.post("/api/admin/events/:eventId/answer", (req, res) => {
             });
         }
 
-        if (!event.deadline || new Date() < new Date(event.deadline)) {
-            return res.status(400).json({
-                success: false,
-                message: "受付終了後に正解を登録できます"
-            });
-        }
+                const isBeforeDeadline =
+            event.deadline && new Date() < new Date(event.deadline);
 
-        const saveAndScore = db.transaction(() => {
+                const saveAnswer = db.transaction(() => {
+            // 正解データを保存（既存データがあれば上書き）
             db.prepare(`
                 INSERT INTO event_answers (
                     event_id,
@@ -735,31 +732,60 @@ app.post("/api/admin/events/:eventId/answer", (req, res) => {
                 new Date().toISOString()
             );
 
+            // 期限前なら受付中に戻し、保存だけ行う
+if (isBeforeDeadline) {
+    db.prepare(`
+        UPDATE events
+        SET status = 'open'
+        WHERE id = ?
+    `).run(eventId);
+
+    return {
+        scoredCount: null,
+        savedOnly: true
+    };
+}
+
+            // 期限後なら採点する
             const answer = db.prepare(`
                 SELECT *
                 FROM event_answers
                 WHERE event_id = ?
             `).get(eventId);
 
-            const scoredCount = scoreEvent(eventId, answer);
+            const predictionCount = db.prepare(`
+                SELECT COUNT(*) AS count
+                FROM predictions
+                WHERE event_id = ?
+            `).get(eventId).count;
 
+            if (predictionCount > 0) {
+                scoreEvent(eventId, answer);
+            }
+
+            // 採点済みに変更
             db.prepare(`
                 UPDATE events
                 SET status = 'scored'
                 WHERE id = ?
             `).run(eventId);
 
-            return scoredCount;
+            return {
+                scoredCount: predictionCount,
+                savedOnly: false
+            };
         });
 
-        const scoredCount = saveAndScore();
+        const result = saveAnswer();
 
         res.json({
             success: true,
-            message: "正解データの登録と採点が完了しました",
-            scoredCount: scoredCount
+            message: result.savedOnly
+                ? "正解データを保存しました。受付終了後に採点できます"
+                : "正解データの登録と採点が完了しました",
+            scoredCount: result.scoredCount
         });
-
+        
     } catch (error) {
         console.error(error);
 
